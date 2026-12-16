@@ -58,7 +58,13 @@ cache = {}
 
 def current(c):
     key = c["city_id"]
-    if key not in cache or time.time() - cache[key][0] > 300:
+    # Do not reuse a previous quarter-hour when comparing live cities.
+    now = time.time()
+    if (
+        key not in cache
+        or now - cache[key][0] >= 300
+        or cache[key][1]["timestamp"].timestamp() // 900 != now // 900
+    ):
         data = fetch(
             settings.open_meteo_forecast_url,
             c,

@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
 from app import database
+from app.repositories import city_repository
 from app.routers import weather
 from app.schemas import analytics
 from app.services import report_service
@@ -16,6 +17,7 @@ def test_health(monkeypatch):
         raise database.Unavailable()
 
     monkeypatch.setattr(database, "database", offline)
+    monkeypatch.setattr(city_repository, "database", offline)
     assert client.get("/health/db").status_code == 503
     assert client.get("/api/cities").status_code == 503
 
