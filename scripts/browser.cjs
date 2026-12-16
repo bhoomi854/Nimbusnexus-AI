@@ -1,3 +1,4 @@
+const auth = require("./auth-helper.cjs");
 const { chromium } = require("../.local/node_modules/playwright");
 const fs = require("node:fs");
 (async () => {
@@ -10,6 +11,7 @@ const fs = require("node:fs");
       if (r.status() >= 400) console.log(r.status(), r.url().split("?")[0]);
     });
     fs.mkdirSync("docs/screenshots", { recursive: true });
+    await auth.enter(page);
     await page.goto("http://localhost:5173", {
       waitUntil: "networkidle",
       timeout: 60000,
@@ -56,5 +58,6 @@ const fs = require("node:fs");
     if (errors.length) throw Error(errors.join(", "));
   } finally {
     await browser.close();
+    auth.cleanup();
   }
 })();

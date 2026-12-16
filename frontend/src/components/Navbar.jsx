@@ -1,3 +1,4 @@
+import { Account } from "./Session";
 import City from "./CityFilter";
 import Theme from "./ThemeToggle";
 import { Menu, MapPin, RefreshCw } from "lucide-react";
@@ -40,6 +41,7 @@ export default function Navbar({
           <RefreshCw />
         </button>
         <Theme {...{ dark, toggle }} />
+        <Account />
       </div>
     </header>
   );

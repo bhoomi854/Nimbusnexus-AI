@@ -11,3 +11,6 @@ pytest
 httpx
 scikit-learn
 joblib
+argon2-cffi
+PyJWT
+email-validator

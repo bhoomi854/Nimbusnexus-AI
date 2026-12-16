@@ -12,44 +12,23 @@ The dashboard combines current weather for Bengaluru, Chennai and Hyderabad with
 
 ![Live weather in the three cities](docs/screenshots/1440-1.png)
 
-## Minor Project quick start on another Windows laptop
+## Windows setup with authentication
 
-Extract the ZIP or clone the supplied bundle with `git clone NimbusNexus-Minor.bundle NimbusNexus`. Open PowerShell in the resulting folder. Install Python 3.12 with the Python launcher, Node.js with npm and Git if cloning. Internet access is required for installation, current weather and Atlas.
+Extract the authenticated ZIP. Install Python 3.12 with the Windows launcher, Node.js with npm and Git if cloning. Open PowerShell in the extracted project folder. The frontend and API run as separate services.
 
-To start with live weather only, run these commands. The setup script creates both local environment files without overwriting existing values.
-
-```powershell
-.\scripts\setup.ps1 -SkipAtlas
-.\scripts\start.ps1
-```
-
-Open [Current Weather](http://localhost:5173/current) and switch between temperature, humidity, rainfall, wind speed and pressure. The chart requires matching observation timestamps. The historical pages show a connection notice until Atlas is available.
-
-For a complete Minor Project demonstration, configure Atlas as described below. The minor script imports the bundled Open-Meteo samples, regenerates summaries and verifies the API, including comparison, pagination and CSV counts. Select **2016-01-01 through 2016-01-07** on Historical Analysis or City Comparison. Use Reports to export the same range. The optional 10-year import is separate. AI and ML are reserved for the Major Project.
-
-## Windows setup with Atlas
-
-Use Python 3.12 with the Windows launcher, Node.js and npm. This workspace was tested with Python 3.12 and Node 26. From the project root, copy backend/.env.example to backend/.env if it does not exist. Follow [Atlas setup](docs/database.md) to grant database-scoped permissions, allow your public IP and set MONGODB_URI privately. Never place it in a Vite variable. Keep MONGODB_DB_NAME set to nimbusnexus_db. The frontend template points to FastAPI on 127.0.0.1 port 8000.
+1. If backend/.env is absent, copy backend/.env.example to backend/.env. Follow [Atlas configuration](docs/database.md) to allow your current IP and enter MONGODB_URI privately. Keep MONGODB_DB_NAME set to nimbusnexus_db. Leave AUTH_SECRET blank on first setup for automatic generation.
+2. Run the following commands. Setup installs locked dependencies, initializes the collection definitions and indexes, seeds the city configuration and prepares the users collection. There is no weather import during setup.
 
 ```powershell
 .\scripts\setup.ps1
-.\scripts\minor.ps1
 .\scripts\start.ps1
 .\scripts\test.ps1
 ```
 
-Use [dashboard](http://localhost:5173), [API](http://127.0.0.1:8000/health), [Atlas ping](http://127.0.0.1:8000/health/db) and [Swagger](http://127.0.0.1:8000/docs). Restart the API after editing its environment. When Atlas is unavailable, setup stops at initialization. The current weather view can still run with installed dependencies.
+3. Open [Sign up](http://localhost:5173/signup). Register a personal account, then use [Login](http://localhost:5173/login). Open the user icon to view your profile or sign out. All eight application pages, including reports, require login. Use localhost consistently. Vite forwards /api and /health to FastAPI at 127.0.0.1 port 8000.
+4. For a configured installation simply run scripts/start.ps1. Use [health](http://127.0.0.1:8000/health), [database ping](http://127.0.0.1:8000/health/db) and [Swagger](http://127.0.0.1:8000/docs). Restart FastAPI after environment changes. The -SkipAtlas setup option prepares dependencies and the local key only. Authentication needs Atlas.
 
-```powershell
-.\scripts\import-data.ps1 -Full -Resume
-.\scripts\test.ps1 -Browser
-```
-
-The full command first verifies a sample, then processes city-year batches. Optional filters include -City Chennai -Start 2024-01-01 -End 2024-12-31. Check provider quotas before a full run. Use the validation output to document actual coverage.
-
-## Manual fallback
-
-Run from the project root if PowerShell blocks scripts. Keep existing .env files. In backend configure Atlas as above.
+If PowerShell restricts local scripts, use the following manual commands after setting up backend/.env.
 
 ```powershell
 npm.cmd ci --prefix frontend
@@ -57,16 +36,15 @@ Set-Location backend
 py -3.12 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements.lock
+& $py -m scripts.prepare_auth
 & $py -m scripts.init_database
-& $py -m scripts.collect_data --sample --resume
-& $py -m scripts.import_data --sample
-& $py -m scripts.validate_data --sample
-& $py -m scripts.generate_summaries
-& $py -m pytest
+& $py -m scripts.init_auth
 & $py -m uvicorn app.main:app --port 8000
 ```
 
-For the full archive repeat collection, import and validation without --sample, followed by summary generation. In a second terminal at the root run npm.cmd run dev --prefix frontend. Use npm.cmd run build --prefix frontend for production assets.
+In another terminal at the project root run npm.cmd run dev --prefix frontend. For an existing populated Atlas database, skip all import scripts. Only for a separate empty deployment, scripts/minor.ps1 imports the bundled samples and scripts/import-data.ps1 -Full -Resume runs the ten-year ETL. Observe Open-Meteo quotas.
+
+Read the [authentication and HTTPS deployment guide](docs/authentication.md) and [test instructions](docs/testing.md). No account or private environment file is distributed. The archive includes sanitized .env.example templates.
 
 ## Project map
 

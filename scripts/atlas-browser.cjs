@@ -1,3 +1,4 @@
+const auth = require("./auth-helper.cjs");
 const { chromium } = require("../.local/node_modules/playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -9,6 +10,7 @@ const fs = require("node:fs");
       viewport: { width: 1440, height: 1000 },
     });
     page.setDefaultTimeout(65000);
+    await auth.enter(page, true);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("response", (r) => {
@@ -34,10 +36,13 @@ const fs = require("node:fs");
     for (let i = 0; i < 8; i++) {
       if (i) await page.locator("nav a").nth(i).click();
       const target = await page.locator("nav a").nth(i).getAttribute("title");
-      await page.getByRole("heading",{level:1,name:target,exact:true}).waitFor();
+      await page
+        .getByRole("heading", { level: 1, name: target, exact: true })
+        .waitFor();
       await page.locator(checks[i]).waitFor();
-      if (i===3) await page.locator("canvas").waitFor();
-      if (i===5) await page.getByText("Academic indicators",{exact:false}).waitFor();
+      if (i === 3) await page.locator("canvas").waitFor();
+      if (i === 5)
+        await page.getByText("Academic indicators", { exact: false }).waitFor();
       await page.waitForLoadState("networkidle");
       const title = await page.locator("h1").innerText();
       assert.equal(await page.locator("[role=alert]").count(), 0, title);
@@ -80,5 +85,6 @@ const fs = require("node:fs");
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
+    auth.cleanup();
   }
 })();

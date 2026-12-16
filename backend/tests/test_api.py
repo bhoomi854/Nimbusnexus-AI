@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app import database
@@ -7,6 +8,7 @@ from app.schemas import analytics
 from app.services import report_service
 import requests
 
+pytestmark = pytest.mark.usefixtures("weather_unit")
 client = TestClient(app)
 
 

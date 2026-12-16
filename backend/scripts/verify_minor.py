@@ -1,13 +1,14 @@
-"""Read-only checks after the three sample imports."""
+"""Weather checks using a temporary account after the three sample imports."""
 
 from fastapi.testclient import TestClient
 from app.main import app
+from scripts.qa_session import verified_session
 import csv
 import io
 
 
 def check():
-    with TestClient(app) as api:
+    with TestClient(app) as api, verified_session(api):
 
         def get(path, **params):
             r = api.get(path, params=params)

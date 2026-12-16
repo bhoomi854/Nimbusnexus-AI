@@ -1,6 +1,6 @@
 # FastAPI reference
 
-See [interactive Swagger](http://127.0.0.1:8000/docs) for the generated schema. All routes use GET.
+See [interactive Swagger](http://127.0.0.1:8000/docs) for the generated schema. The weather routes below use GET. Sign in through the [authentication API](authentication.md) before accessing protected data.
 
 |Path|Purpose|
 |---|---|

@@ -1,8 +1,8 @@
+import pytest
 import csv
 import io
 from datetime import date
 import pandas as pd
-import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app.config import ROOT
@@ -48,6 +48,7 @@ def sample(monkeypatch):
 
 
 period = dict(start_date="2016-01-01", end_date="2016-01-07")
+pytestmark = pytest.mark.usefixtures("weather_unit")
 client = TestClient(app)
 
 

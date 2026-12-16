@@ -14,3 +14,7 @@ ml/artifacts/
 NimbusNexus-Minor.zip
 .env.*
 !.env.example
+
+*.zip
+*.key
+*.env.local

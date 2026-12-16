@@ -41,3 +41,7 @@ sequenceDiagram
 ```
 
 Synchronous routes run in the thread pool. Each worker shares one TLS client. Startup probes Atlas and continues when unavailable. Shutdown releases the client. Current conditions use backend location constants even before city seeding. Observations are cached for five minutes and rejected at one hour of age. Historical requests have no dependency on current conditions.
+
+## Access control
+
+React restores the signed-in profile before mounting weather pages. FastAPI checks the session against the Atlas users collection before serving application routes. Current weather remains independent of historical measurements but requires account storage. See [authentication](authentication.md).

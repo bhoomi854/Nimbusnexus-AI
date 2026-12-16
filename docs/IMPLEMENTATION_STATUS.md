@@ -21,8 +21,12 @@ The 504 bundled sample hours are included in these totals. The ZIP and Git bundl
 - Full-range monthly, yearly and seasonal aggregates matched hourly counts and rainfall totals. Event counts, paginated history and monthly CSV lengths were verified through the running API. The real seven-day API check covered all three cities and rolling averages.
 - Independent Pandas calculations from local processed files matched the minimum, maximum and average temperature, total rainfall, average humidity, average wind and average pressure for every stored daily and monthly period. All three full-range temperature and humidity correlations matched.
 - Chrome visited all eight pages at 375, 768, 1024 and 1440 pixels. Theme, city and date controls, five live chart metrics, historical pagination, aggregation changes, comparison filters and a 168-row browser CSV download were exercised.
-- Pytest passed 17 tests including the actual Atlas ping. One test requiring isolated write access to nimbusnexus_test was skipped. A Starlette TestClient deprecation warning remains. Production build passed.
+- Pytest passed all 24 tests with RUN_ATLAS_TESTS enabled. The previously skipped test passed using nimbusnexus_test. A Starlette TestClient deprecation warning remains. Production build passed.
 - AI and ML are deferred to the Major Project.
+
+## Authenticated application
+
+Registration, duplicate email rejection, validation, cookie attributes, CSRF checks, throttling, profile, refresh, sign-in, sign-out and expiry passed local tests. All eight pages and the CSV check passed in Chrome. The production HTTPS deployment has not been tested. Authentication requires Atlas. No weather data was reimported during this upgrade.
 
 ## Repeat verification
 
@@ -31,7 +35,8 @@ With FastAPI running, run the following from backend after the full import.
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.verify_archive
 .\.venv\Scripts\python.exe -m scripts.verify_minor
+$env:RUN_ATLAS_TESTS = '1'
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-With the frontend running and Playwright installed under .local, run node scripts/atlas-browser.cjs and node scripts/live-chart.cjs from the project root. The archive check is read-only. Do not use the production database for isolated test writes.
+With the frontend running and Playwright installed under .local, run node scripts/atlas-browser.cjs and node scripts/live-chart.cjs from the project root. The archive check reads the weather collections and creates and removes a temporary QA account. Do not use the production database for isolated test writes.

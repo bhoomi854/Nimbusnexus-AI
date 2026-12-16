@@ -7,6 +7,8 @@ try {
  if ($Browser) {
   Set-Location $root
   Invoke-CheckedCommand npm.cmd install --prefix .local playwright --no-audit
+  Invoke-CheckedCommand node scripts/atlas-browser.cjs
   Invoke-CheckedCommand node scripts/browser.cjs
+  Invoke-CheckedCommand node scripts/live-chart.cjs
  }
 } finally {Pop-Location}

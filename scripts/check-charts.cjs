@@ -1,4 +1,5 @@
-﻿// Component-only Chrome test using the validated Open-Meteo sample.
+const auth = require("./auth-helper.cjs");
+// Component-only Chrome test using the validated Open-Meteo sample.
 const { chromium } = require("../.local/node_modules/playwright");
 const fs = require("node:fs");
 (async () => {
@@ -21,8 +22,13 @@ const fs = require("node:fs");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     const page = await browser.newPage();
+    await auth.enter(page);
     await page.goto("http://localhost:5173", { waitUntil: "networkidle" });
-    await page.evaluate(async data=>(await import("/tests/sample.jsx")).draw(data),data);await page.waitForFunction(
+    await page.evaluate(
+      async (data) => (await import("/tests/sample.jsx")).draw(data),
+      data,
+    );
+    await page.waitForFunction(
       () =>
         [...document.querySelectorAll("#sample-test canvas")].filter(
           (c) =>
@@ -38,6 +44,6 @@ const fs = require("node:fs");
     console.log("Sample temperature and rainfall charts rendered in Chrome");
   } finally {
     await browser.close();
+    auth.cleanup();
   }
 })();
-

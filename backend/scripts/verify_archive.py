@@ -1,9 +1,12 @@
-"""Read-only verification of Atlas, stored summaries and running API."""
+"""Temporary-account verification of Atlas, stored summaries and running API."""
 
 import csv
 import io
 from datetime import date
 import requests
+from scripts.qa_session import verified_session
+
+client = requests.Session()
 from app.database import database, ping, run
 from app.repositories.city_repository import cities
 from app.repositories.weather_repository import match
@@ -12,7 +15,7 @@ from scripts.create_indexes import collections
 
 
 def get(path, **params):
-    response = requests.get("http://127.0.0.1:8000/" + path, params=params, timeout=90)
+    response = client.get("http://127.0.0.1:8000/" + path, params=params, timeout=90)
     response.raise_for_status()
     return response
 
@@ -74,4 +77,5 @@ def check():
 
 
 if __name__ == "__main__":
-    run(check)
+    with client, verified_session(client, "http://127.0.0.1:8000"):
+        run(check)

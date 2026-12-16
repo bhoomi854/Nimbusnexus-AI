@@ -1,7 +1,15 @@
 # Verification
 
-Use scripts/test.ps1 for pytest and the Vite build. Add -Browser with Chrome installed and both servers running. The browser suite visits eight routes at four widths, checks document overflow and page exceptions, exercises theme and city selection and date validation, and records screenshots. Run node scripts/check-charts.cjs after collecting the sample to mount the chart components with observed CSV rows in a dedicated Chrome test page.
+Run scripts/test.ps1 for backend tests and the production build. To enable the full isolated suite, authorize the development user for the dedicated nimbusnexus_test database, then run the following from the project root. Do not grant test access to a production web account.
 
-The ping test runs only with an Atlas URI. To exercise writes, use a dedicated test user restricted to a disposable nimbusnexus_test database. Set MONGODB_URI privately in the test process and RUN_ATLAS_TESTS=1. Keep the configured default database name nimbusnexus_db so the write fixture can enforce separation. From backend run .\.venv\Scripts\python.exe -m pytest tests/test_database.py -k isolated. The fixture initializes the test database twice, upserts a test reading twice, checks uniqueness, queries it and checks the null rainfall aggregate. It leaves the test records in place.
+```powershell
+$env:RUN_ATLAS_TESTS='1'
+.\scripts\test.ps1
+Remove-Item Env:RUN_ATLAS_TESTS
+```
 
-After connecting the application, verify /health/db, three cities, sample import and reimport. For 2016-01-01 through 2016-01-07 expect 168 hours for Bengaluru after both imports. Check a downloaded hourly CSV against data/raw, check daily temperature means, compare seasonal totals with the yearly export, and confirm the table responds to paging. Then run the full import and retain the printed date bounds and per-batch counts. The completed live checks and counts are recorded in IMPLEMENTATION_STATUS.md.
+The gated weather write test initializes nimbusnexus_test twice and verifies upsert, uniqueness, retrieval and null rainfall. The isolated account test checks signup, normalization, duplicate rejection, Argon2id, password validation, login, protected data, sign-out, revocation and expiration. Test records stay in the isolated database. Weather unit tests isolate authorization so offline responses can be exercised independently.
+
+With both servers running and Chrome installed, run scripts/test.ps1 -Browser. This installs Playwright under .local, checks login, signup, profile, password visibility, persistence, logout, all eight routes, responsive sizing, filters and CSV downloads. Browser and CLI integration checks register randomly named temporary accounts against the configured application and remove only those fixtures afterwards. They read weather data. Run the browser suite on a development instance.
+
+From backend, run the virtual environment Python with -m scripts.verify_minor to check the seven-day period. Use -m scripts.verify_archive for full coverage. Both use the real authentication API. Neither imports weather records. See IMPLEMENTATION_STATUS.md for observed counts.
