@@ -1,0 +1,3 @@
+# Open-Meteo sample
+
+Hourly archive, 1–7 January 2016, Asia/Kolkata. Each CSV has a corresponding provider metadata file with coordinates, requested city, retrieval time, units and URL. Weather data by [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The provider's hourly JSON arrays were converted to CSV. The import pipeline validates the values before upserting them. These files are not used by the production web server.

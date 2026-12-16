@@ -1,0 +1,22 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: white;
+  --ink: #102038;
+  --muted: #596a81;
+  --accent: #08786e;
+  --line: #e1e7ef;
+  --soft: #ddf5f0;
+  --warn: #8a4b04;
+  --note: #fff6e5;
+  --error: #b52c32;
+  --side: 238px;
+  --shadow: 0 2px 5px #15284205;
+  --sea: #064d59;
+  --deep: #072d47;
+  --white: #fff;
+  --mist: #ceeeed;
+  --tangerine: #e77934;
+  --blue: #397cce;
+  --violet: #8263cf;
+  --shade: #08182e66;
+}

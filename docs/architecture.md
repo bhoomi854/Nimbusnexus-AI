@@ -1,0 +1,43 @@
+# System architecture
+
+```mermaid
+flowchart LR
+ Archive[Open-Meteo archive] --> ETL[Python and Pandas]
+ ETL --> Atlas[(MongoDB Atlas)]
+ Atlas --> Repo[PyMongo repositories] --> API[FastAPI]
+ Current[Open-Meteo forecast] --> API
+ API --> React[React and Chart.js]
+ React --> CSV[CSV or print]
+```
+
+## ETL
+
+```mermaid
+flowchart TD
+ Sample[Seven days in Bengaluru] --> Fetch[Download with two retries]
+ Fetch --> CSV[Raw CSV and source metadata]
+ CSV --> Clean[Validate timestamps, units and ranges]
+ Clean --> Processed[Clean CSV]
+ Clean --> Load[Transactional upserts in batches of 500]
+ Load --> Check[Verify document counts and dates]
+ Check -->|Sample verified| Years[City and year batches]
+ Years --> Fetch
+ Check --> Summary[Daily and monthly summaries and indicators]
+```
+
+Raw files are reproducible inputs only. The importer revalidates raw data before writing. Invalid timestamps and duplicates are discarded, retaining the last row for an hour. Out-of-range values become null. No interpolation is applied. See app/services/preprocessing.py for bounds. A failed transaction can be retried without discarding committed batches. Resume reuses raw files and repeats idempotent upserts. After interrupted downloads, remove the resume flag to obtain fresh files. Follow provider quotas and pause collection on rate limits.
+
+## Read flow
+
+```mermaid
+sequenceDiagram
+ participant R as React
+ participant F as FastAPI
+ participant A as Atlas
+ R->>F: GET with typed city and IST dates
+ F->>A: Check city and aggregate matching hours
+ A-->>F: Grouped observations
+ F-->>R: Weighted statistics or streamed CSV
+```
+
+Synchronous routes run in the thread pool. Each worker shares one TLS client. Startup probes Atlas and continues when unavailable. Shutdown releases the client. Current conditions use backend location constants even before city seeding. Observations are cached for five minutes and rejected at one hour of age. Historical requests have no dependency on current conditions.

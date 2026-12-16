@@ -1,0 +1,74 @@
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 21px;
+  min-width: 0;
+  box-shadow: var(--shadow);
+}
+section h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+section p {
+  margin: 10px 0;
+  color: var(--muted);
+}
+.notice {
+  justify-content: space-between;
+  color: var(--warn);
+  background: var(--note);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.notice button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-weight: 650;
+}
+.badge {
+  color: var(--accent);
+  background: var(--soft);
+  padding: 5px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.about {
+  line-height: 1.9;
+}
+.about h3 {
+  margin-top: 22px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+}
+th {
+  background: var(--bg);
+  color: var(--muted);
+}
+[role="alert"] {
+  color: var(--error);
+}
+.weather [role="alert"] {
+  color: var(--white);
+}
+.weather button {
+  color: var(--ink);
+}

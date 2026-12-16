@@ -1,0 +1,18 @@
+.plot {
+  height: 236px;
+  position: relative;
+}
+.empty {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.wide .empty {
+  min-height: 221px;
+}

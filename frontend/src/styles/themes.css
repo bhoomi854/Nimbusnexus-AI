@@ -1,0 +1,16 @@
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #111d30;
+  --ink: #f1f5f9;
+  --muted: #a1b2c8;
+  --accent: #45dbc5;
+  --line: #283b55;
+  --soft: #123c40;
+  --warn: #ffd193;
+  --note: #372d22;
+  --error: #ff9a95;
+  --blue: #68baff;
+  --violet: #bc9aff;
+  --tangerine: #ffa164;
+}

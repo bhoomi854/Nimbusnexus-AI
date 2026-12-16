@@ -1,0 +1,63 @@
+from fastapi.testclient import TestClient
+from app.main import app
+from app import database
+from app.routers import weather
+from app.schemas import analytics
+from app.services import report_service
+import requests
+
+client = TestClient(app)
+
+
+def test_health(monkeypatch):
+    assert client.get("/health").status_code == 200
+
+    def offline():
+        raise database.Unavailable()
+
+    monkeypatch.setattr(database, "database", offline)
+    assert client.get("/health/db").status_code == 503
+    assert client.get("/api/cities").status_code == 503
+
+
+def test_validation():
+    for query in [
+        "start_date=2021-01-01&end_date=2019-01-01",
+        "city_id=4",
+        "start_date=2015-01-01",
+        "city_id=$ne",
+    ]:
+        assert client.get("/api/weather/historical?" + query).status_code == 422
+
+
+def test_provider(monkeypatch):
+    def fail(c):
+        raise requests.Timeout()
+
+    monkeypatch.setattr(weather, "current", fail)
+    assert client.get("/api/weather/current").status_code == 502
+
+
+def test_report(monkeypatch):
+    monkeypatch.setattr(analytics, "require", lambda i: None)
+    monkeypatch.setattr(
+        report_service,
+        "report_rows",
+        lambda *a: iter(
+            [
+                dict(
+                    period="2016-01",
+                    records=1,
+                    valid_record_count=0,
+                    expected_record_count=744,
+                    completeness_percentage=0,
+                    rainfall_incomplete=True,
+                    total_rainfall=None,
+                )
+            ]
+        ),
+    )
+    r = client.get("/api/reports/download?kind=monthly&parameter=precipitation")
+    assert "Bengaluru,2016-01,,1,744,0,0,True" in r.text
+    assert "attachment" in r.headers["Content-Disposition"]
+    assert report_service.safe("=123").startswith("'")

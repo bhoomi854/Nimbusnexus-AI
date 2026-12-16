@@ -1,0 +1,180 @@
+@media (min-width: 1001px) {
+  .compact {
+    --side: 78px;
+  }
+  .compact aside span,
+  .compact aside small,
+  .compact aside b {
+    display: none;
+  }
+  .compact nav a {
+    justify-content: center;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 1250px) {
+  .stat {
+    padding: 15px;
+  }
+  .stat i {
+    padding: 7px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bar {
+    gap: 12px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 1000px) {
+  aside {
+    display: none;
+  }
+  .open aside {
+    display: flex;
+  }
+  .open .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: var(--shade);
+    border: none;
+  }
+  .mobile {
+    display: flex;
+  }
+  main {
+    margin: 0;
+  }
+  aside footer button {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bar {
+    flex-wrap: wrap;
+    padding: 14px 3%;
+  }
+  .status {
+    order: 4;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .status div {
+    margin-left: auto;
+  }
+  .row {
+    margin-left: auto;
+  }
+  .stat strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 680px) {
+  .grid:not(.four) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  article {
+    gap: 13px;
+    margin: 14px auto;
+  }
+  .row {
+    width: 100%;
+    margin: 0;
+  }
+  .row select {
+    flex: 1;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls label {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .controls input {
+    padding: 7px 3px;
+  }
+  .stat i {
+    padding: 4px;
+  }
+  .stat svg {
+    width: 16px;
+    height: 16px;
+  }
+  .stat {
+    padding: 12px;
+    gap: 2px;
+  }
+  .stat strong {
+    font-size: 18px;
+  }
+  .status {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  .heading small {
+    display: none;
+  }
+  section {
+    padding: 16px;
+  }
+  .notice {
+    font-size: 12px;
+  }
+  .plot {
+    height: 210px;
+  }
+}
+@media print {
+  aside,
+  .bar,
+  .controls,
+  button,
+  .notice {
+    display: none;
+  }
+  main {
+    margin: 0;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  table {
+    white-space: normal;
+    font-size: 9px;
+  }
+  td,
+  th {
+    padding: 3px;
+  }
+  section {
+    break-inside: avoid;
+  }
+  @page {
+    size: landscape;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

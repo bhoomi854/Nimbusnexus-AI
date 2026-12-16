@@ -1,0 +1,16 @@
+.env
+.venv/
+.local/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+data/
+*.log
+ml/artifacts/
+*.pem
+*.bundle
+NimbusNexus-Minor.zip
+.env.*
+!.env.example

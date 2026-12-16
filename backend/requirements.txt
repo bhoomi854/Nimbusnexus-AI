@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic-settings
+pymongo
+certifi
+pandas
+numpy
+requests
+tzdata
+pytest
+httpx
+scikit-learn
+joblib

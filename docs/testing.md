@@ -1,0 +1,7 @@
+# Verification
+
+Use scripts/test.ps1 for pytest and the Vite build. Add -Browser with Chrome installed and both servers running. The browser suite visits eight routes at four widths, checks document overflow and page exceptions, exercises theme and city selection and date validation, and records screenshots. Run node scripts/check-charts.cjs after collecting the sample to mount the chart components with observed CSV rows in a dedicated Chrome test page.
+
+The ping test runs only with an Atlas URI. To exercise writes, use a dedicated test user restricted to a disposable nimbusnexus_test database. Set MONGODB_URI privately in the test process and RUN_ATLAS_TESTS=1. Keep the configured default database name nimbusnexus_db so the write fixture can enforce separation. From backend run .\.venv\Scripts\python.exe -m pytest tests/test_database.py -k isolated. The fixture initializes the test database twice, upserts a test reading twice, checks uniqueness, queries it and checks the null rainfall aggregate. It leaves the test records in place.
+
+After connecting the application, verify /health/db, three cities, sample import and reimport. For 2016-01-01 through 2016-01-07 expect 168 hours for Bengaluru after both imports. Check a downloaded hourly CSV against data/raw, check daily temperature means, compare seasonal totals with the yearly export, and confirm the table responds to paging. Then run the full import and retain the printed date bounds and per-batch counts. These live Atlas steps are pending.

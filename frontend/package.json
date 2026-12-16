@@ -1,0 +1,21 @@
+{
+  "name": "nimbusnexus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "latest",
+    "axios": "latest",
+    "chart.js": "latest",
+    "react-chartjs-2": "latest",
+    "lucide-react": "latest",
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "@fontsource-variable/inter": "latest"
+  }
+}
