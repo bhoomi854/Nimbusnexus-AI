@@ -19,8 +19,9 @@ export default function About() {
       </p>
       <h3>Scope & method</h3>
       <p>
-        Compare Bengaluru, Chennai and Hyderabad across 2016–2025. The target is
-        263,016 hourly records. See Dashboard for measured coverage.
+        Compare ten South Indian cities across 2016–2025. Complete coverage
+        would contain 876,720 hourly records. See Dashboard for measured
+        coverage.
       </p>
       <p>
         Python and Pandas validate Open-Meteo hourly batches before PyMongo

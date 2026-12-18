@@ -17,7 +17,7 @@ flowchart LR
  daily_summary -.-> unusual_weather
 ```
 
-Weather documents have MongoDB _id and integer city_id. Application checks require a seeded city. Collection validators restrict IDs to 1, 2 and 3. The script scripts/init_database.py installs the schemas in app/models and unique indexes defined by scripts/create_indexes.py.
+Weather documents have MongoDB _id and integer city_id. Application checks require a seeded city. Collection validators restrict IDs to 1–10. Run `python -m scripts.seed_cities` from backend to update existing validators, indexes and city documents; it upserts configured cities and does not delete weather records. Schemas are in app/models and unique indexes are defined by scripts/create_indexes.py.
 
 |Collection|Unique fields|Other required fields|
 |---|---|---|

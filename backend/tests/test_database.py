@@ -29,7 +29,7 @@ def test_isolated(monkeypatch):
     monkeypatch.setattr(settings, "mongodb_db_name", "nimbusnexus_test")
     init()
     init()
-    assert len(cities()) == 3
+    assert len(cities()) == 10
     d = date(2016, 1, 1)
     frame = pd.DataFrame(
         [

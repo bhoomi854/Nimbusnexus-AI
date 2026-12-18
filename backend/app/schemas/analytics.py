@@ -3,11 +3,12 @@ from typing import Literal, Annotated
 from fastapi import Query, HTTPException, Depends
 from pydantic import BaseModel, ConfigDict
 from app.repositories.city_repository import require
+from app.utils.constants import CITIES
 
 Metric = Literal[
     "temperature", "humidity", "precipitation", "wind_speed", "surface_pressure"
 ]
-CityId = Annotated[int, Query(ge=1, le=3)]
+CityId = Annotated[int, Query(ge=1, le=max(city["city_id"] for city in CITIES))]
 
 
 def period(

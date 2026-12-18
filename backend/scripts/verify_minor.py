@@ -16,9 +16,13 @@ def check():
             return r
 
         get("/health/db")
-        assert len(get("/api/cities").json()) == 3
+        assert len(get("/api/cities").json()) == 10
         period = dict(start_date="2016-01-01", end_date="2016-01-07")
-        rows = get("/api/analytics/comparison", **period).json()
+        rows = get(
+            "/api/analytics/comparison",
+            **period,
+            city_ids=[1, 2, 3],
+        ).json()
         assert len(rows) == 3
         for row in rows:
             p = dict(period, city_id=row["city_id"])

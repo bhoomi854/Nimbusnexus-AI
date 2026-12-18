@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app import database
 from app.repositories import city_repository
-from app.routers import weather
+from app.routers import analytics as analytics_routes, weather
 from app.schemas import analytics
 from app.services import report_service
 import requests
@@ -27,11 +27,37 @@ def test_health(monkeypatch):
 def test_validation():
     for query in [
         "start_date=2021-01-01&end_date=2019-01-01",
-        "city_id=4",
+        "city_id=11",
         "start_date=2015-01-01",
         "city_id=$ne",
     ]:
         assert client.get("/api/weather/historical?" + query).status_code == 422
+
+
+def test_comparison_supports_city_ten(monkeypatch):
+    monkeypatch.setattr(analytics, "require", lambda city_id: None)
+    monkeypatch.setattr(analytics_routes, "require", lambda city_id: None)
+    monkeypatch.setattr(
+        analytics_routes,
+        "stats",
+        lambda city_id, *args: [
+            dict(
+                city_id=city_id,
+                period="Total",
+                records=1,
+                expected_record_count=1,
+                completeness_percentage=100,
+                avg_temperature=20,
+                total_rainfall=0,
+                rainfall_incomplete=False,
+            )
+        ],
+    )
+    response = client.get(
+        "/api/analytics/comparison?city_id=10&city_ids=10"
+    )
+    assert response.status_code == 200
+    assert response.json()[0]["city_id"] == 10
 
 
 def test_provider(monkeypatch):

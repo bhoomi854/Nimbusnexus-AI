@@ -14,18 +14,18 @@ flowchart LR
 
 ```mermaid
 flowchart TD
- Sample[Seven days in Bengaluru] --> Fetch[Download with two retries]
+ Sample[Seven-day smoke-test sample] --> Fetch[Download with two retries]
  Fetch --> CSV[Raw CSV and source metadata]
  CSV --> Clean[Validate timestamps, units and ranges]
  Clean --> Processed[Clean CSV]
  Clean --> Load[Transactional upserts in batches of 500]
  Load --> Check[Verify document counts and dates]
- Check -->|Sample verified| Years[City and year batches]
+ Check -->|Sample verified| Years[Ten cities × yearly batches]
  Years --> Fetch
  Check --> Summary[Daily and monthly summaries and indicators]
 ```
 
-Raw files are reproducible inputs only. The importer revalidates raw data before writing. Invalid timestamps and duplicates are discarded, retaining the last row for an hour. Out-of-range values become null. No interpolation is applied. See app/services/preprocessing.py for bounds. A failed transaction can be retried without discarding committed batches. Resume reuses raw files and repeats idempotent upserts. After interrupted downloads, remove the resume flag to obtain fresh files. Follow provider quotas and pause collection on rate limits.
+Raw files are reproducible inputs only. The importer revalidates raw data before writing. Invalid timestamps and duplicates are discarded, retaining the last row for an hour. Out-of-range values become null. No interpolation is applied. See app/services/preprocessing.py for bounds. A failed transaction can be retried without discarding committed batches. Resume reuses raw files and repeats idempotent upserts. After interrupted downloads, remove the resume flag to obtain fresh files. Confirm current provider access, terms, and quotas before a bulk archive run.
 
 ## Read flow
 

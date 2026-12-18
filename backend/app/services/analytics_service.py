@@ -5,7 +5,13 @@ from app.repositories.analytics_repository import days, pairs
 
 
 def season(m):
-    return SEASONS[int(m > 2) + int(m > 5) + int(m > 9)]
+    if m in (12, 1, 2):
+        return SEASONS[0]
+    if m <= 5:
+        return SEASONS[1]
+    if m <= 9:
+        return SEASONS[2]
+    return SEASONS[3]
 
 
 def summarize(i, a, b, kind, source):

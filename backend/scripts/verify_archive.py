@@ -35,8 +35,8 @@ def check():
         ), name
     print("Verified Atlas ping, cities, validators and unique indexes")
     comparison = get("api/analytics/comparison").json()
-    assert len(comparison) == 3
-    for i in (1, 2, 3):
+    assert len(comparison) == len(CITIES) == 10
+    for i in range(1, len(CITIES) + 1):
         p = {"city_id": i}
         q = match(i, date(2016, 1, 1), date(2025, 12, 31))
         hours = db.weather_records.count_documents(q)

@@ -4,13 +4,26 @@ import Chart from "../charts/SeasonalChart";
 import { value } from "../utils/formatters";
 export default function Seasonal({ p, enabled, cities, dark, update }) {
   let q = useAnalytics("seasonal", p, enabled),
+    chennai = cities.find((c) => c.name === "Chennai"),
     ch = useAnalytics(
-      "seasonal",
-      { ...p, city_id: cities.find((c) => c.name === "Chennai")?.city_id },
-      enabled && !!cities.length,
+      "monthly",
+      { ...p, city_id: chennai?.city_id },
+      enabled && !!chennai,
     ),
-    post = ch.data?.find((r) => r.period === "Post-monsoon"),
-    sw = ch.data?.find((r) => r.period === "Southwest monsoon");
+    northeast =
+      ch.data?.filter((r) => [10, 11, 12].includes(Number(r.period.slice(5, 7)))) ||
+      [],
+    northeastRain = northeast.some((r) => r.total_rainfall != null)
+      ? northeast.reduce((total, r) => total + (r.total_rainfall || 0), 0)
+      : null,
+    northeastIncomplete = northeast.some((r) => r.rainfall_incomplete),
+    sw =
+      ch.data?.filter((r) => [6, 7, 8, 9].includes(Number(r.period.slice(5, 7)))) ||
+      [],
+    southwestRain = sw.some((r) => r.total_rainfall != null)
+      ? sw.reduce((total, r) => total + (r.total_rainfall || 0), 0)
+      : null,
+    southwestIncomplete = sw.some((r) => r.rainfall_incomplete);
   return (
     <>
       <div>
@@ -42,12 +55,12 @@ export default function Seasonal({ p, enabled, cities, dark, update }) {
       <section>
         <h2>Chennai · Northeast monsoon</h2>
         <p>
-          October–December rainfall {value(post?.total_rainfall, "mm")} ·
-          June–September {value(sw?.total_rainfall, "mm")}
+          October–December rainfall {value(northeastRain, "mm")} ·
+          June–September {value(southwestRain, "mm")}
         </p>
         <small>
           Selected period only.{" "}
-          {post?.rainfall_incomplete || sw?.rainfall_incomplete
+          {northeastIncomplete || southwestIncomplete
             ? "Partial coverage."
             : ""}
         </small>

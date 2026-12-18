@@ -8,9 +8,9 @@ Bhoomika Gupta · B.Tech Computer Science and Engineering · 2026–27
 Dr. Shakuntala Misra National Rehabilitation University, Lucknow  
 Project guide Mr. Indra Nath Roy · Academic Minor Project · 1.0.0
 
-The dashboard combines current weather for Bengaluru, Chennai and Hyderabad with an Atlas-backed historical analysis workflow. Compare cities, examine seasons and extremes, explore rolling averages, download filtered CSVs and print a summary. [Implementation status and measured coverage](docs/IMPLEMENTATION_STATUS.md) distinguish the validated local sample from Atlas records.
+The dashboard combines current weather for ten South Indian cities with an Atlas-backed historical analysis workflow. Compare cities, examine seasons and extremes, explore rolling averages, download filtered CSVs and print a summary. Complete 2016–2025 coverage would contain 876,720 hourly records; [implementation status and measured coverage](docs/IMPLEMENTATION_STATUS.md) report what is actually present in Atlas and local files.
 
-![Live weather in the three cities](docs/screenshots/1440-1.png)
+![NimbusNexus weather dashboard](docs/screenshots/1440-1.png)
 
 ## Windows setup with authentication
 
@@ -42,7 +42,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -m uvicorn app.main:app --port 8000
 ```
 
-In another terminal at the project root run npm.cmd run dev --prefix frontend. For an existing populated Atlas database, skip all import scripts. Only for a separate empty deployment, scripts/minor.ps1 imports the bundled samples and scripts/import-data.ps1 -Full -Resume runs the ten-year ETL. Observe Open-Meteo quotas.
+In another terminal at the project root run npm.cmd run dev --prefix frontend. For an existing Atlas database, run `.\.venv\Scripts\python.exe -m scripts.seed_cities` from `backend` to safely update the city validator and upsert the ten city documents; it does not delete weather records. Restart FastAPI after code changes. For an existing populated database, do not rerun imports. A full historical import is a large operation: confirm Atlas capacity and Open-Meteo Archive access/terms first, and do not run scripts/import-data.ps1 -Full -Resume without that review.
 
 Read the [authentication and HTTPS deployment guide](docs/authentication.md) and [test instructions](docs/testing.md). No account or private environment file is distributed. The archive includes sanitized .env.example templates.
 

@@ -14,5 +14,7 @@ def cities():
 
 
 def require(i):
-    if i not in (1, 2, 3) or not database().cities.find_one({"city_id": i}):
+    if i not in {city["city_id"] for city in CITIES} or not database().cities.find_one(
+        {"city_id": i}
+    ):
         raise ValueError("Unknown or unseeded city")

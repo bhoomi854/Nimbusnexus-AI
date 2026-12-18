@@ -35,7 +35,7 @@ def test_rain_and_mean():
 
 def test_seasons():
     assert [svc.season(x) for x in range(1, 13)] == [
-        SEASONS[i] for i in [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3]
+        SEASONS[i] for i in [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 0]
     ]
 
 

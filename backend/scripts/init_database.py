@@ -1,6 +1,7 @@
 from app.database import database, run, ping
 from scripts.create_indexes import collections, indexes
 from app.repositories.city_repository import seed, cities
+from app.utils.constants import CITIES
 
 
 def init():
@@ -9,7 +10,7 @@ def init():
     names = db.list_collection_names()
     for name, (fields, _) in collections.items():
         props = {k: {"bsonType": v} for k, v in fields.items()}
-        props["city_id"]["enum"] = [1, 2, 3]
+        props["city_id"]["enum"] = [city["city_id"] for city in CITIES]
         validator = {
             "$jsonSchema": {
                 "bsonType": "object",

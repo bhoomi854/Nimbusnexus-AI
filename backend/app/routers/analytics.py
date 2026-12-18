@@ -4,6 +4,7 @@ from app.schemas.analytics import Period, Summary, Metric
 from app.services.analytics_service import stats, correlation
 from app.services.unusual_service import events
 from app.repositories.city_repository import require
+from app.utils.constants import CITIES
 
 router = APIRouter(prefix="/api/analytics")
 
@@ -31,11 +32,12 @@ def seasonal(
 @router.get("/comparison")
 def compare(
     p: Period,
-    city_ids: Annotated[list[int] | None, Query(max_length=3)] = None,
+    city_ids: Annotated[list[int] | None, Query(max_length=len(CITIES))] = None,
     parameter: Metric = "temperature",
 ) -> list[Summary]:
     result = []
-    for i in dict.fromkeys(city_ids or [1, 2, 3]):
+    selected = city_ids if city_ids is not None else [c["city_id"] for c in CITIES]
+    for i in dict.fromkeys(selected):
         require(i)
         result.extend(stats(i, *p[1:], "overview"))
     return result

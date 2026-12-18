@@ -19,11 +19,15 @@ def sample(monkeypatch):
     frames = {}
     for c in CITIES:
         path = ROOT / "samples" / f"{c['name']}_2016-01-01_2016-01-07.csv"
+        if not path.exists():
+            continue
         frame, info = clean(pd.read_csv(path), date(2016, 1, 1), date(2016, 1, 7))
         assert info["accepted"] == 168 and not frame.isna().any().any()
         frames[c["city_id"]] = frame
 
     def days(i, a, b, rolling=False):
+        if i not in frames:
+            return
         for d, part in frames[i].groupby(frames[i].timestamp.dt.floor("D")):
             if not a <= d.date() <= b:
                 continue
@@ -55,8 +59,11 @@ client = TestClient(app)
 def test_comparison(sample):
     result = client.get("/api/analytics/comparison", params=period)
     assert result.status_code == 200
-    assert len(result.json()) == 3
+    assert len(result.json()) == len(CITIES) == 10
     for row in result.json():
+        if row["city_id"] not in sample:
+            assert row["records"] == 0
+            continue
         frame = sample[row["city_id"]]
         assert row["avg_temperature"] == pytest.approx(
             frame.temperature.mean(), abs=0.0001

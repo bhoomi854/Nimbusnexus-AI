@@ -1,5 +1,5 @@
 from app.database import run
-from app.repositories.city_repository import seed
+from scripts.init_database import init
 
 if __name__ == "__main__":
-    run(seed)
+    run(init)

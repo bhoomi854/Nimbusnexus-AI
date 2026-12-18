@@ -1,4 +1,28 @@
-# Minor Project verification · 16 December 2026
+# Current audit · 18 December 2026
+
+The live Atlas database was checked read-only. `/health` and `/health/db` both returned 200, but the prior status snapshot below does not match the current database contents.
+
+|Collection / source|Current measured state|
+|---|---|
+|Seeded cities|10 documents (IDs 1–10); database configuration matches all ten city records.|
+|weather_records|42,400 documents: Bengaluru 42,064; Chennai 168; Hyderabad 168; the seven new cities 0.|
+|daily_summary / monthly_summary / unusual_weather|21 / 3 / 7 documents.|
+|Bengaluru bounds|2016-01-01 00:00 through 2020-10-18 15:00 IST.|
+|Chennai and Hyderabad bounds|2016-01-01 00:00 through 2016-01-07 23:00 IST.|
+|Local raw / processed CSVs|33 / 33 files, covering the three original cities only. All 263,520 raw-file rows matched their per-file expected timestamps with no null measurements or rejected rows; this includes 504 seven-day sample rows that overlap the annual files (263,016 unique hours).|
+|Active import process|None observed during the audit. No import was started.|
+
+The additive `scripts.seed_cities` workflow updated the existing Atlas validators and seeded the ten city documents; the weather record count remained 42,400. Read-only API checks returned ten cities and ten comparison rows; the three existing sample cities returned 168 hours each and the seven added cities correctly returned zero. December grouped as Winter, and a city 10 history query returned zero records rather than fabricated data.
+
+Weather collection size at inspection: 6,868,800 logical bytes, 3,657,728 storage bytes and 5,607,424 index bytes. Linear extrapolation to 876,720 weather records suggests roughly 190 MB combined collection storage and indexes; this is only an estimate. Atlas does not expose the cluster tier's storage limit through the configured database connection, so confirm remaining Atlas capacity in the Atlas console before importing.
+
+Open-Meteo's current public terms state limits of 10,000 calls/day, 5,000/hour and 600/minute. Its current pricing page also marks Historical Archive access as requiring a Professional plan or higher. Account entitlement and billable request count were not confirmed. Do not start the expanded archive import or purchase a plan until access, quota and storage have been explicitly confirmed.
+
+The backend suite passed 23 tests; two Atlas-gated tests were skipped. The Vite production build passed. Existing authentication unit tests ran; the Atlas account integration test was skipped.
+
+The earlier verification below is historical and is not evidence of current Atlas coverage.
+
+## Previous Atlas verification · 16 December 2026
 
 ## Verified Atlas import
 
